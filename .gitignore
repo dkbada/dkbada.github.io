@@ -1,0 +1,21 @@
+# Reference images by other people: keep out of the public repo
+inspo/
+
+# Original photo: the site uses the cut-out, assets/dami.webp
+assets/dami.jpg
+
+# Original videos and working notes: the site uses the compressed copies in assets/projects
+Projects/*.webm
+Projects/*.mp4
+Projects/*.MOV
+Projects/*.docx
+
+# Original artwork files: the site uses the smaller copies in assets/painting
+hobbies/
+
+# Coursework code stays private
+*.zip
+[Ff]ish*/
+
+# Original GIF: the site uses the video copy
+Projects/demo.gif

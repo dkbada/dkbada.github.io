@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dami Kim</title>
+<meta name="description" content="Dami Kim, electrical engineering student at Caltech. Robots, robot data, and art with tech.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23130c02'/%3E%3Ctext x='16' y='24' font-family='Georgia,serif' font-style='italic' font-size='24' text-anchor='middle' fill='%23f2f0f3'%3Ed%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,500;1,6..72,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top clear">
+  <a class="name" href="#home">Dami Kim</a>
+  <nav aria-label="Main">
+    <a href="#projects">Projects</a>
+    <a href="#hobbies">Hobbies</a>
+    <a href="#contact">Contact</a>
+  </nav>
+</header>
+<main>
+  <section class="hero" id="home">
+    <h1 aria-label="Hi, I'm Dami">
+      <span class="type" aria-hidden="true"><span class="ghost">Hi, I'm <em>Dami</em></span><span class="live"><span id="typed"></span><em id="typed-i"></em><i class="cursor"></i></span></span>
+    </h1>
+
+    <button id="figure" type="button" aria-label="Dami giving two thumbs up. Press to switch one hand between human and robot.">
+      <canvas id="stage"></canvas>
+    </button>
+
+    <div class="card right">
+      <h2>Who am I?</h2>
+      <p>I'm an electrical engineering student at Caltech. I build robots, analyze robot data, and intersect art and tech.</p>
+      <svg class="wire" viewBox="0 0 200 130" aria-hidden="true"><path d="M180 0C180 78 108 122 0 122"/></svg>
+    </div>
+  </section>
+
+  <section class="projects" id="projects" aria-labelledby="pick">
+    <div class="intro">
+      <h2 id="pick">Pick a <em>project.</em></h2>
+      <button id="next" type="button">Next card <span aria-hidden="true">&rarr;</span></button>
+    </div>
+    <button class="card project" type="button" aria-pressed="false" data-sheet="racing">
+      <img src="assets/projects/racing-card.webp" width="560" height="350" alt="" draggable="false">
+      <span class="num">01</span>
+      <strong>Race prediction</strong>
+    </button>
+    <button class="card project" type="button" aria-pressed="false" data-sheet="karate-bot">
+      <img src="assets/projects/karate-bot-card.webp" width="560" height="350" alt="" draggable="false">
+      <span class="num">02</span>
+      <strong>Karate Bot</strong>
+    </button>
+    <button class="card project" type="button" aria-pressed="false" data-sheet="taxi">
+      <img src="assets/projects/taxi-card.webp" width="560" height="350" alt="" draggable="false">
+      <span class="num">03</span>
+      <strong>Robot taxi</strong>
+    </button>
+    <button class="card project" type="button" aria-pressed="false" data-sheet="particle-filter">
+      <img src="assets/projects/particle-filter-card.webp" width="560" height="350" alt="" draggable="false">
+      <span class="num">04</span>
+      <strong>Lost robot</strong>
+    </button>
+    <button class="card project" type="button" aria-pressed="false" data-sheet="image-completion">
+      <img src="assets/projects/image-completion-card.webp" width="560" height="350" alt="" draggable="false">
+      <span class="num">05</span>
+      <strong>Filling in images</strong>
+    </button>
+    <button class="card project" type="button" aria-pressed="false" data-sheet="ai-hype">
+      <img src="assets/projects/ai-hype-card.webp" width="560" height="350" alt="" draggable="false">
+      <span class="num">06</span>
+      <strong>AI hype or real?</strong>
+    </button>
+    <canvas id="arm" aria-hidden="true"></canvas>
+  </section>
+
+  <section class="panel" id="hobbies">
+    <h2>Off the <em>clock.</em></h2>
+    <div class="row">
+      <button class="card pic" type="button" data-board="art">
+        <img src="assets/painting/card.webp" width="640" height="800" alt="" draggable="false">
+        <span class="num">01</span>
+        <strong>Art</strong>
+      </button>
+      <!-- Placeholder cards -->
+      <div class="card"><span class="num">02</span><h3>Hobby two</h3><p>A short description goes here.</p></div>
+      <div class="card"><span class="num">03</span><h3>Hobby three</h3><p>A short description goes here.</p></div>
+    </div>
+  </section>
+
+  <section class="panel" id="contact">
+    <h2>Say <em>hi.</em></h2>
+    <p class="lede"><a href="https://github.com/dkbada">github.com/dkbada</a></p>
+  </section>
+</main>
+
+<!-- Art board, opened from the first hobby card. Add a piece by adding an <img> line. -->
+<dialog class="board" id="art" aria-labelledby="art-title">
+  <button class="close" type="button">Close</button>
+  <h2 id="art-title"><em>Art.</em></h2>
+  <div class="wall">
+    <img src="assets/painting/swirl.webp" width="1000" height="1277" loading="lazy" alt="Painting of a person with long dark hair floating in a swirl of starry blue water">
+    <img src="assets/painting/whale-shark.webp" width="1000" height="1342" loading="lazy" alt="Painting of a whale shark, manta rays and fish in deep blue water">
+    <img src="assets/painting/dream.webp" width="1000" height="891" loading="lazy" alt="Painting of a sleeping face among lotus flowers, cranes, mountains and a red sun">
+    <img src="assets/painting/underwater.webp" width="1000" height="1279" loading="lazy" alt="Painting of a girl in a blue dress reaching up to the surface from underwater">
+    <img src="assets/painting/bedroom.webp" width="1000" height="1002" loading="lazy" alt="Painting of a girl sitting in a bedroom that is filling with sea water and fish">
+    <img src="assets/painting/reeds.webp" width="1000" height="1226" loading="lazy" alt="Painting of a girl sitting curled up among reeds beside a stream">
+    <img src="assets/painting/sketchbook.webp" width="1000" height="1333" loading="lazy" alt="Sketchbook page with drawings of an old man, a columned building and flowing hair">
+    <img src="assets/painting/curled-figure.webp" width="877" height="1761" loading="lazy" alt="Painting of a curled-up figure with long red hair in warm orange light">
+    <img src="assets/painting/portrait-collage.webp" width="1000" height="1333" loading="lazy" alt="Portrait cut into flowing shapes and layered over itself">
+    <img src="assets/painting/desires.webp" width="1000" height="1333" loading="lazy" alt="Desires: a white relief of a figure climbing a rough, textured surface">
+    <img src="assets/painting/tiger-jeans.webp" width="1000" height="1333" loading="lazy" alt="White tiger drawn down the leg of a pair of jeans">
+    <img src="assets/painting/tiger-jeans-worn.webp" width="1000" height="1776" loading="lazy" alt="The tiger jeans worn on a street at night">
+    <img src="assets/painting/journey-to-peace.webp" width="1000" height="683" loading="lazy" alt="A Journey to Peace: a grid of photos, each with a figure cut out in white">
+  </div>
+</dialog>
+
+<!-- Project details, opened from the cards -->
+<dialog class="sheet" id="racing" aria-labelledby="racing-title">
+  <button class="close" type="button">Close</button>
+  <figure>
+    <video src="assets/projects/racing.mp4" poster="assets/projects/racing.webp" width="1280" height="768" preload="none" controls muted loop playsinline aria-label="Simulated race car lapping Laguna Seca next to a live track map"></video>
+    <figcaption>Caltech racing stack running in the Assetto Corsa simulator.</figcaption>
+  </figure>
+  <h2 id="racing-title">Race <em>prediction.</em></h2>
+  <p class="meta">Caltech SURF 2026, Autonomous Robotics and Control Lab. Mentor: Prof. Soon-Jo Chung.</p>
+  <p>To overtake safely, a self-driving race car has to guess where its opponents will go next. Most racing software predicts each car as if it were alone on track.</p>
+  <p>I built a neural network that learns how nearby cars push each other off their ideal line, then ran it live inside Caltech's racing software. It learned from 146 replays of people sim racing at Laguna Seca.</p>
+  <ul class="facts">
+    <li><b>21%</b> lower sideways error than the physics-based baseline, live</li>
+    <li><b>4×</b> faster after moving to a new tracking baseline</li>
+    <li><b>75%</b> of its output comes from nearby cars</li>
+  </ul>
+  <h3>How it works</h3>
+  <ol class="how">
+    <li><b>Start from a solo prediction.</b> A simple model works out where a car would go with nobody around. I added two of the four baselines used for comparison.</li>
+    <li><b>Add the effect of traffic.</b> A recurrent network reads two seconds of motion for a car and its nearest neighbors, then predicts three possible sideways shifts over the next four seconds.</li>
+    <li><b>Run it live.</b> I integrated the network into the racing stack as a ROS 2 node and tested it against AI opponents in Assetto Corsa.</li>
+    <li><b>Ask "if we do this, what will they do?"</b> I fed the car's own plan into the network. Its predictions changed, but the planner's decisions didn't, which points to needing more varied overtaking data.</li>
+  </ol>
+  <p class="meta">Built with: Python, neural networks, ROS 2, Assetto Corsa</p>
+  <p class="links"><a class="report" href="Projects/SURF_2026_Final_Report__racing.pdf" target="_blank" rel="noopener">Read the report (PDF)</a></p>
+</dialog>
+
+<dialog class="sheet" id="karate-bot" aria-labelledby="karate-bot-title">
+  <button class="close" type="button">Close</button>
+  <figure>
+    <video src="assets/projects/karate-bot.mp4" poster="assets/projects/karate-bot.webp" width="960" height="796" preload="none" controls muted loop playsinline aria-label="Simulated humanoid robot cutting a dummy target with a sword"></video>
+    <figcaption>Cuts, edge cases, and what happens when each task is switched off.</figcaption>
+  </figure>
+  <h2 id="karate-bot-title">Karate <em>Bot.</em></h2>
+  <p class="meta">ME 133a final project with Jilly Choi, December 2026.</p>
+  <p>A simulated Unitree G1 humanoid swings a two-handed sword at a dummy that moves between 13 positions, with one vertical strike and one horizontal cut at each. Some targets are deliberately impossible, including one inside the robot.</p>
+  <p>I built the robot models, the kinematics, the posture and self-collision tasks, and the study of what each task contributes. Jilly did most of the edge-case testing and tuning, and we chose the tasks and their priorities together.</p>
+  <ul class="facts">
+    <li><b>13</b> target positions, two cuts each</li>
+    <li><b>100 Hz</b> whole-body inverse kinematics</li>
+    <li><b>0.1%</b> of the time any part of the sword touches the body (29-joint model)</li>
+  </ul>
+  <h3>How it works</h3>
+  <ol class="how">
+    <li><b>Solve the whole body at once.</b> Every 10 milliseconds, one controller finds the speed of every joint from feet to hands. The pelvis floats freely, so the robot can lean and crouch to reach.</li>
+    <li><b>Keep the strict rules first.</b> Feet stay planted, both hands stay on the handle, and the sword stays in front of the torso.</li>
+    <li><b>Do the rest as well as possible.</b> Balance, blade angle, elbows and posture share whatever freedom is left.</li>
+    <li><b>Switch tasks off to see what they do.</b> Without the rule that keeps the sword in front, it overlaps the body 36% of the time instead of 0.1%.</li>
+  </ol>
+  <p>Staying safe and balanced comes before hitting the target: 5 of the 13 vertical strikes land within 5 cm. This is a motion simulation without physics, and it hasn't run on a real robot.</p>
+  <p class="meta">Built with: Python, ROS 2, RViz, NumPy, SciPy</p>
+  <p class="links"><a class="report" href="Projects/133a_project.pdf" target="_blank" rel="noopener">Read the report (PDF)</a>
+    <a class="report" href="https://github.com/dkbada/ME133a_KarateBot" target="_blank" rel="noopener">See the code on GitHub</a></p>
+</dialog>
+
+<dialog class="sheet" id="taxi" aria-labelledby="taxi-title">
+  <button class="close" type="button">Close</button>
+  <figure>
+    <video src="assets/projects/taxi.mp4" poster="assets/projects/taxi.webp" width="1280" height="720" preload="none" controls muted loop playsinline aria-label="Small wheeled robots driving through a course of cardboard walls, seen from above"></video>
+    <figcaption>The class robots on the course, at 2× speed.</figcaption>
+  </figure>
+  <h2 id="taxi-title">Robot <em>taxi.</em></h2>
+  <p class="meta">ME 169 mobile robotics course project with Raymond Provost, April to June 2026.</p>
+  <p>A small robot built up from a blank Raspberry Pi, from reading the wheel sensors to deciding where to drive.</p>
+  <p>In the final game, robots compete as autonomous taxis on a shared course. Each one chooses a ride, drives to the pickup, finds the passenger's ArUco tag, and heads for the drop-off before time runs out.</p>
+  <ul class="facts">
+    <li><b>10 weeks</b> from blank board to working robot</li>
+    <li><b>Under $100</b> of parts</li>
+  </ul>
+  <h3>How it works</h3>
+  <ol class="how">
+    <li><b>Drive.</b> Wheel encoders and a gyroscope track how the robot moves, and a feedback controller keeps the wheels at the right speed.</li>
+    <li><b>Know where it is.</b> The robot matches its LiDAR scans to a map of the walls to correct the drift that builds up while driving.</li>
+    <li><b>Plan a route.</b> An A* planner finds a path that prefers to stay clear of walls, then smooths it into a curve the robot can follow.</li>
+    <li><b>Share the road.</b> It spots other robots in its LiDAR scans, stops when the way is blocked, and plans a new route around them.</li>
+    <li><b>Pick the right ride.</b> A decision-making program weighs what each ride pays against how far it is, and gives up on rides that expire or can't be reached.</li>
+  </ol>
+  <p>The code is private because it's coursework.</p>
+  <p class="meta">Built with: Python, ROS 2, LiDAR, Raspberry Pi</p>
+</dialog>
+
+<dialog class="sheet" id="particle-filter" aria-labelledby="particle-filter-title">
+  <button class="close" type="button">Close</button>
+  <figure>
+    <video class="light" src="assets/projects/particle-filter-demo.mp4" poster="assets/projects/particle-filter-demo.webp" width="960" height="720" preload="none" controls muted loop playsinline aria-label="Animated map: the estimated position starts in the wrong place, then follows the robot around the obstacles"></video>
+    <figcaption>The estimate (red) starts in the wrong place, then locks onto the real robot (green). Blue marks are the particles; red dots are LiDAR hits.</figcaption>
+  </figure>
+  <h2 id="particle-filter-title">Lost <em>robot.</em></h2>
+  <p class="meta">ME/CS/EE 133b final project with Donavan Borges and Jabri Garcia-Jimenez, March 2026.</p>
+  <p>How does a robot work out where it is? We put one on a known map without telling it where, and built a particle filter that finds its position and heading from noisy motion and simulated LiDAR.</p>
+  <p>We then tested it on four maps while changing the number of particles, the number of LiDAR rays, and the noise. Look-alike hallways stayed hard even with 1,000 particles: when two places look the same, more guesses can't tell them apart.</p>
+  <ul class="facts">
+    <li><b>4</b> maps of increasing ambiguity</li>
+    <li><b>About 500</b> particles before the gains level off</li>
+    <li><b>60 to 90</b> LiDAR rays worked best</li>
+  </ul>
+  <h3>How it works</h3>
+  <ol class="how">
+    <li><b>Move.</b> Shift every guess by the robot's motion, plus some noise.</li>
+    <li><b>Weigh.</b> Compare what the LiDAR should see from each guess with what it really sees.</li>
+    <li><b>Estimate.</b> Average the guesses, trusting the best matches most.</li>
+    <li><b>Resample.</b> Drop the poor guesses, copy the good ones, and scatter 5% at random so the filter can recover when it's wrong.</li>
+  </ol>
+  <figure class="more">
+    <img src="assets/projects/particle-filter.webp" width="1280" height="960" loading="lazy" alt="Four test maps: varied obstacles, long hallways, a circle and a hexagon">
+    <figcaption>The four test maps, from distinctive to highly symmetric.</figcaption>
+  </figure>
+  <p class="meta">Built with: Python, NumPy</p>
+  <p class="links"><a class="report" href="Projects/133b_project.pdf" target="_blank" rel="noopener">Read the report (PDF)</a>
+    <a class="report" href="https://github.com/dkbada/ME133b_dynamic_mcl" target="_blank" rel="noopener">See the code on GitHub</a></p>
+</dialog>
+
+<dialog class="sheet" id="image-completion" aria-labelledby="image-completion-title">
+  <button class="close" type="button">Close</button>
+  <figure>
+    <img src="assets/projects/image-completion.webp" width="1540" height="1351" loading="lazy" alt="Handwritten digits rebuilt from a scattering of known pixels">
+    <figcaption>Left to right: original, the 20% of pixels given, four samples, and their mean.</figcaption>
+  </figure>
+  <h2 id="image-completion-title">Filling in <em>images.</em></h2>
+  <p class="meta">Course project 159 with Siavash Rahimi, Emma Fan and Kelly Zhao.</p>
+  <p>Given a scattering of pixels, a neural process predicts the rest. Standard versions assume simple bell-curve uncertainty, which limits how varied their answers can be.</p>
+  <p>We tested whether a generative model could do better, and whether features from a large pretrained image model would help.</p>
+  <ul class="facts">
+    <li><b>10%</b> of pixels given, digits rebuilt at 17.3 dB PSNR</li>
+    <li><b>6</b> baseline models compared</li>
+  </ul>
+  <h3>How it works</h3>
+  <ol class="how">
+    <li><b>Set the baseline.</b> We compared six existing neural process models across curves, handwritten digits and faces.</li>
+    <li><b>Replace the bell curve.</b> Our flow-matching Transformer turns random noise into a full picture that fits the known pixels, so each sample is sharp and different.</li>
+    <li><b>Borrow from Stable Diffusion.</b> We tried three ways to add its frozen image features. Only cross-attention kept the fine detail without adding color errors.</li>
+    <li><b>Find where it helps.</b> The borrowed features added little at 32 × 32 pixels, but gave clearly better faces at 128 × 128 when large areas were hidden.</li>
+  </ol>
+  <p class="meta">Built with: Python, Transformers, flow matching, Stable Diffusion</p>
+  <p class="links"><a class="report" href="Projects/159_project.pdf" target="_blank" rel="noopener">Read the report (PDF)</a></p>
+</dialog>
+
+<dialog class="sheet" id="ai-hype" aria-labelledby="ai-hype-title">
+  <button class="close" type="button">Close</button>
+  <figure>
+    <img src="assets/projects/ai-hype.webp" width="989" height="490" loading="lazy" alt="Line chart of portfolio growth for the hype group, the real improvement group and the S&P 500">
+    <figcaption>Growth of $1 in each portfolio against the S&P 500.</figcaption>
+  </figure>
+  <h2 id="ai-hype-title">AI hype or <em>real?</em></h2>
+  <p class="meta">BEM 114 final project with Emma Fan, June 2026.</p>
+  <p>Many companies talk about AI. We asked whether the stock market rewards the ones that seem to be getting more efficient, or just the ones that talk about it.</p>
+  <p>We expected the disciplined companies to win. After adjusting for risk, the hype group came out slightly ahead, and most of the return came from the market itself.</p>
+  <ul class="facts">
+    <li><b>0.513</b> Sharpe ratio for hype, against 0.491 for real improvement</li>
+    <li><b>11</b> quarters of returns</li>
+  </ul>
+  <h3>How it works</h3>
+  <ol class="how">
+    <li><b>Measure the talk.</b> Count AI terms in S&amp;P 500 companies' SEC filings.</li>
+    <li><b>Measure the discipline.</b> Track how fast each company's overhead costs grow from quarter to quarter.</li>
+    <li><b>Build the portfolios.</b> Split the companies that talk about AI most into "real improvement" (slower cost growth) and "pure hype" (faster cost growth), and rebalance every quarter.</li>
+    <li><b>Test the results.</b> Compare returns, market exposure and risk. Within each group, talking about AI even more made no measurable difference.</li>
+  </ol>
+  <p>The study covers 11 quarters of an AI boom and uses today's S&amp;P 500 members, so companies that dropped out are missing.</p>
+  <p class="meta">Built with: Python, SEC filings, financial statements</p>
+  <p class="links"><a class="report" href="Projects/114_project.pdf" target="_blank" rel="noopener">Read the report (PDF)</a></p>
+</dialog>
+<script src="vendor/three.min.js"></script>
+<script src="arm.js"></script>
+<script src="projects.js"></script>
+<script src="main.js"></script>
+</body>
+</html>
