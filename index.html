@@ -50,44 +50,51 @@
     <button class="card project" type="button" aria-pressed="false" data-sheet="racing">
       <img src="assets/projects/racing-card.webp" width="560" height="350" alt="" draggable="false">
       <span class="num">01</span>
-      <strong>Race prediction</strong>
+      <strong>Racing trajectory prediction</strong>
       <span class="desc">A neural network that predicts where rival race cars will go next.</span>
+      <span class="skills">Machine learning · ROS 2 · Python</span>
     </button>
     <button class="card project" type="button" aria-pressed="false" data-sheet="karate-bot">
       <img src="assets/projects/karate-bot-card.webp" width="560" height="350" alt="" draggable="false">
       <span class="num">02</span>
       <strong>Karate Bot</strong>
       <span class="desc">A simulated humanoid that swings a sword at a moving target.</span>
+      <span class="skills">Inverse kinematics · ROS 2 · Python</span>
     </button>
     <button class="card project" type="button" aria-pressed="false" data-sheet="taxi">
       <img src="assets/projects/taxi-card.webp" width="560" height="350" alt="" draggable="false">
       <span class="num">03</span>
       <strong>Robot taxi</strong>
       <span class="desc">A small self-driving robot that competes for taxi rides.</span>
+      <span class="skills">Path planning · LiDAR · ROS 2 · Python</span>
     </button>
     <button class="card project" type="button" aria-pressed="false" data-sheet="particle-filter">
       <img src="assets/projects/particle-filter-card.webp" width="560" height="350" alt="" draggable="false">
       <span class="num">04</span>
-      <strong>Lost robot</strong>
+      <strong>Monte Carlo localization</strong>
       <span class="desc">How a robot works out where it is, using noisy sensors.</span>
+      <span class="skills">State estimation · LiDAR · Python</span>
     </button>
     <button class="card project" type="button" aria-pressed="false" data-sheet="image-completion">
       <img src="assets/projects/image-completion-card.webp" width="560" height="350" alt="" draggable="false">
       <span class="num">05</span>
-      <strong>Filling in images</strong>
+      <strong>Generative image completion</strong>
       <span class="desc">Rebuilding whole pictures from a scattering of pixels.</span>
+      <span class="skills">Generative AI · Transformers · Python</span>
     </button>
     <button class="card project" type="button" aria-pressed="false" data-sheet="ai-hype">
       <img src="assets/projects/ai-hype-card.webp" width="560" height="350" alt="" draggable="false">
       <span class="num">06</span>
-      <strong>AI hype or real?</strong>
+      <strong>AI narratives and stock returns</strong>
       <span class="desc">Does the stock market reward companies that just talk about AI?</span>
+      <span class="skills">Financial analysis · Text analysis · Python</span>
     </button>
     <button class="card project" type="button" aria-pressed="false" data-sheet="shadow-reader">
       <img src="assets/projects/shadow-reader-card.webp" width="560" height="350" alt="" draggable="false">
       <span class="num">07</span>
-      <strong>Shadow reader</strong>
+      <strong>Hand gesture recognition</strong>
       <span class="desc">16 light sensors that read hand gestures from their shadows.</span>
+      <span class="skills">Circuit design · Arduino · MATLAB</span>
     </button>
     <canvas id="arm" aria-hidden="true"></canvas>
   </section>
@@ -194,7 +201,7 @@
     <video src="assets/projects/racing.mp4" poster="assets/projects/racing.webp" width="1280" height="768" preload="none" controls muted loop playsinline aria-label="Simulated race car lapping Laguna Seca next to a live track map"></video>
     <figcaption>Caltech racing stack running in the Assetto Corsa simulator.</figcaption>
   </figure>
-  <h2 id="racing-title">Race <em>prediction.</em></h2>
+  <h2 id="racing-title">Racing trajectory <em>prediction.</em></h2>
   <p class="meta">Caltech SURF 2026, Autonomous Robotics and Control Lab. Mentor: Prof. Soon-Jo Chung.</p>
   <p>To overtake safely, a self-driving race car has to guess where its opponents will go next. Most racing software predicts each car as if it were alone on track.</p>
   <p>I built a neural network that learns how nearby cars push each other off their ideal line, then ran it live inside Caltech's racing software. It learned from 146 replays of people sim racing at Laguna Seca.</p>
@@ -274,7 +281,7 @@
     <video class="light" src="assets/projects/particle-filter-demo.mp4" poster="assets/projects/particle-filter-demo.webp" width="960" height="720" preload="none" controls muted loop playsinline aria-label="Animated map: the estimated position starts in the wrong place, then follows the robot around the obstacles"></video>
     <figcaption>The estimate (red) starts in the wrong place, then locks onto the real robot (green). Blue marks are the particles; red dots are LiDAR hits.</figcaption>
   </figure>
-  <h2 id="particle-filter-title">Lost <em>robot.</em></h2>
+  <h2 id="particle-filter-title">Monte Carlo <em>localization.</em></h2>
   <p class="meta">ME/CS/EE 133b final project with Donavan Borges and Jabri Garcia-Jimenez, March 2026.</p>
   <p>How does a robot work out where it is? We put one on a known map without telling it where, and built a particle filter that finds its position and heading from noisy motion and simulated LiDAR.</p>
   <p>We then tested it on four maps while changing the number of particles, the number of LiDAR rays, and the noise. Look-alike hallways stayed hard even with 1,000 particles: when two places look the same, more guesses can't tell them apart.</p>
@@ -305,7 +312,7 @@
     <img src="assets/projects/image-completion.webp" width="1540" height="1351" loading="lazy" alt="Handwritten digits rebuilt from a scattering of known pixels">
     <figcaption>Left to right: original, the 20% of pixels given, four samples, and their mean.</figcaption>
   </figure>
-  <h2 id="image-completion-title">Filling in <em>images.</em></h2>
+  <h2 id="image-completion-title">Generative image <em>completion.</em></h2>
   <p class="meta">Course project 159 with Siavash Rahimi, Emma Fan and Kelly Zhao.</p>
   <p>Given a scattering of pixels, a neural process predicts the rest. Standard versions assume simple bell-curve uncertainty, which limits how varied their answers can be.</p>
   <p>We tested whether a generative model could do better, and whether features from a large pretrained image model would help.</p>
@@ -331,7 +338,7 @@
     <img src="assets/projects/ai-hype.webp" width="989" height="490" loading="lazy" alt="Line chart of portfolio growth for the hype group, the real improvement group and the S&P 500">
     <figcaption>Growth of $1 in each portfolio against the S&P 500.</figcaption>
   </figure>
-  <h2 id="ai-hype-title">AI hype or <em>real?</em></h2>
+  <h2 id="ai-hype-title">AI narratives and <em>stock returns.</em></h2>
   <p class="meta">BEM 114 final project with Emma Fan, June 2026.</p>
   <p>Many companies talk about AI. We asked whether the stock market rewards the ones that seem to be getting more efficient, or just the ones that talk about it.</p>
   <p>We expected the disciplined companies to win. After adjusting for risk, the hype group came out slightly ahead, and most of the return came from the market itself.</p>
@@ -359,7 +366,7 @@
     <figcaption>Live demo: the laptop shows the shadow the sensors see and names the gesture.</figcaption>
   </figure>
   <div>
-  <h2 id="shadow-reader-title">Shadow <em>reader.</em></h2>
+  <h2 id="shadow-reader-title">Hand gesture <em>recognition.</em></h2>
   <p class="meta">EE 45 final project, June 2026.</p>
   <p>Can a computer read hand gestures without a camera? We built a 4×4 grid of light sensors that sees only the shadow your hand casts in ordinary room light.</p>
   <p>That gives a 16-pixel picture. A small neural network looks at it and decides, in real time, whether the hand is making a C, a T or a peace sign.</p>
