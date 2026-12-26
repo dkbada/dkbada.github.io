@@ -32,10 +32,10 @@ h1 em, h2 em { font-style: normal; }
 .top nav a:hover, .top nav a[aria-current] { background-size: 100% 1px; }
 
 /* ---------- Index cards ---------- */
-.card { background: #fff; color: var(--ink); outline-color: var(--paper); border: 0; border-radius: 24px; padding: 22px 24px 24px; text-align: left; box-shadow: 0 12px 32px rgb(19 12 2 / .09); }
+.card { background: rgb(242 240 243 / .18); color: var(--paper); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); outline-color: var(--paper); border: 1px solid rgb(242 240 243 / .24); border-radius: 24px; padding: 22px 24px 24px; text-align: left; box-shadow: 0 12px 32px rgb(19 12 2 / .09); }
 .card h2, .card h3, .card strong { display: block; font: 500 1.25rem/1.25 "Instrument Sans", system-ui, sans-serif; letter-spacing: -.015em; }
 .card p { display: block; margin-top: 6px; color: var(--muted); font-size: .9375rem; line-height: 1.45; }
-.num { display: grid; place-items: center; width: 38px; height: 38px; margin-bottom: 14px; border-radius: 50%; background: var(--paper); font-size: .8125rem; font-weight: 500; }
+.num { display: grid; place-items: center; width: 38px; height: 38px; margin-bottom: 14px; border-radius: 50%; background: var(--paper); color: var(--ink); font-size: .8125rem; font-weight: 500; }
 
 /* ---------- Hero ---------- */
 .hero { position: relative; height: 100svh; min-height: 540px; max-height: min(1080px, 64vw); }
@@ -68,19 +68,21 @@ h1 em, h2 em { font-style: normal; }
 .wire { position: absolute; top: 100%; width: 21vw; fill: none; stroke: var(--line); stroke-width: 1; }
 .right .wire { right: 20px; }
 
-/* ---------- Projects ---------- */
-.projects { position: relative; height: 100svh; min-height: 640px; overflow: clip; }
-.intro { position: absolute; inset: calc(var(--top) + 14px) 0 auto; display: flex; align-items: center; justify-content: center; gap: 28px; }
-.intro h2 { font: 400 clamp(2.125rem, 3.6vw, 3.5rem)/1 var(--dots); }
+/* ---------- Projects: title in the first cell, then seven cards ---------- */
+.projects { position: relative; min-height: max(100svh, 640px); overflow: clip; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); grid-auto-rows: auto; align-content: center; gap: 20px; padding: calc(var(--top) + 20px) max(var(--pad), (100% - 1500px) / 2) 28px; }
+.intro { display: flex; flex-direction: column; align-items: flex-start; justify-content: flex-end; gap: 24px; padding: 0 0 12px; }
+.intro h2 { font: 400 clamp(2.125rem, 3.6vw, 3.75rem)/1.05 var(--dots); }
+.arm-side .intro { justify-content: center; }
 #next { border: 0; border-radius: 99px; padding: 11px 22px; background: var(--paper); color: var(--ink); font-weight: 500; cursor: pointer; position: relative; z-index: 4; }
 #next span { display: inline-block; margin-left: 6px; transition: transform .2s; }
 #next:hover span { transform: translateX(3px); }
-.project { width: clamp(148px, 14.72vw, 212px); padding: 10px 10px 14px; cursor: pointer; transition: box-shadow .25s; }
-.project:hover, .held { box-shadow: 0 20px 44px rgb(19 12 2 / .18); }
-.project img { display: block; width: 100%; height: auto; aspect-ratio: 8 / 5; object-fit: cover; border-radius: 15px; }
+.project { position: relative; display: flex; flex-direction: column; padding: 10px 10px 18px; cursor: pointer; transition: box-shadow .25s, background .25s; }
+.project:hover { background: rgb(242 240 243 / .28); box-shadow: 0 20px 44px rgb(19 12 2 / .3); }
+.held, .held:hover { z-index: 2; background: rgb(66 58 52 / .86); box-shadow: 0 24px 60px rgb(19 12 2 / .6); }
+.project img { display: block; width: 100%; height: clamp(112px, calc((100svh - 440px) / 2), 210px); object-fit: cover; border-radius: 15px; }
 .project .num { position: absolute; top: 18px; left: 18px; width: 30px; height: 30px; margin: 0; font-size: .75rem; }
-.project strong { margin: 11px 6px 0; }
-.placed .project { position: absolute; left: 0; top: 0; }
+.project strong { margin: 14px 8px 0; }
+.desc { margin: 5px 8px 0; color: #d6d1d8; font-size: .9375rem; line-height: 1.4; }
 #arm { position: absolute; inset: 0; z-index: 3; width: 100%; height: 100%; pointer-events: none; }
 
 /* ---------- Project details ---------- */
@@ -146,9 +148,9 @@ html:has(.board[open]) { overflow: hidden; }
 .row .card { width: 250px; rotate: -3deg; }
 .row .card:nth-child(2) { rotate: 2deg; }
 
-.pic { position: relative; padding: 10px 10px 14px; cursor: pointer; }
+.pic { position: relative; padding: 10px 10px 14px; cursor: pointer; transition: background .25s; }
+.pic:hover { background: rgb(242 240 243 / .28); }
 .pic img { display: block; width: 100%; height: auto; border-radius: 15px; }
-.pic .num { position: absolute; top: 18px; left: 18px; width: 30px; height: 30px; margin: 0; font-size: .75rem; }
 .pic strong { margin: 11px 6px 0; }
 
 /* ---------- Contact icons: sized and spaced like the menu ---------- */
@@ -168,11 +170,13 @@ footer svg { display: block; width: 1.25rem; height: 1.25rem; fill: currentColor
   .hero .card { position: relative; left: auto; right: auto; top: auto; z-index: 3; }
   .hero .right { width: auto; max-width: 420px; margin: -36px 24px 0 40px; rotate: 2deg; }
   .wire { display: none; }
-  .intro { flex-direction: column; gap: 12px; }
-  .project { width: 118px; border-radius: 14px; padding: 6px 6px 9px; }
-  .project img { border-radius: 9px; }
-  .project .num { top: 11px; left: 11px; width: 20px; height: 20px; font-size: .5625rem; }
-  .project strong { margin: 6px 3px 0; font-size: .75rem; }
+  .projects { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; padding: calc(var(--top) + 28px) 16px 32px; }
+  .intro { gap: 16px; }
+  .project { border-radius: 18px; padding: 7px 7px 14px; }
+  .project img { height: auto; aspect-ratio: 8 / 5; border-radius: 12px; }
+  .project .num { top: 12px; left: 12px; width: 24px; height: 24px; font-size: .6875rem; }
+  .project strong { margin: 10px 5px 0; font-size: 1rem; }
+  .desc { margin: 4px 5px 0; font-size: .8125rem; }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }

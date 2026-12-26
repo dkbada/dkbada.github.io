@@ -97,7 +97,7 @@
       el.style.translate = k < 1 ? `${(1 - k) * (W / 2 - (el.offsetLeft + el.offsetWidth / 2)) * .3}px ${(1 - k) * H * .55}px` : '';
       el.style.opacity = clamp(k * 2);
     });
-    if (s.arm) s.arm.style.translate = p < 1 ? `0 ${(1 - out((p - .4) / .55)) * 60}%` : '';
+    if (s.arm) s.arm.style.translate = p < 1 ? `0 ${-(1 - out((p - .4) / .55)) * 30}%` : '';
     if (s.next) { const k = out((p - .75) / .2); s.next.style.opacity = k; s.next.style.translate = `0 ${(1 - k) * 30}px`; }
   }
 
