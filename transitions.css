@@ -6,6 +6,7 @@
 .fx main > section:nth-of-type(2) { z-index: 2; }
 .fx main > section:nth-of-type(3) { z-index: 3; }
 .fx .seam { position: relative; display: block; width: 100%; pointer-events: none; }
+.fx .aside { display: none !important; }         /* skipped while moving straight between Home and Hobbies */
 .fx .covered { opacity: 0 !important; }          /* fully hidden, so it cannot show through the next page */
 /* transitions.js moves these itself */
 .fx .reveal h2:not(.card h2), .fx .reveal .row { opacity: 1; translate: none; transition: none; }

@@ -118,6 +118,9 @@ h1 em, h2 em { font-style: normal; }
 html:has(.board[open]) { overflow: hidden; }
 .board .close { position: fixed; top: 18px; right: var(--pad); margin: 0; background: var(--paper); color: var(--ink); }
 .board h2 { padding: 28px 0 40px; font: 400 clamp(2.25rem, 7.6vw, 7rem)/1 var(--dots); }
+.board h2:has(+ .note) { padding-bottom: 14px; }
+.note { padding-bottom: 40px; color: #dad5d6; font-size: clamp(1rem, 1.25vw, 1.125rem); }
+.board :is(h2, .note) { max-width: calc(100% - 96px); }   /* clear of the Close button */
 .wall { display: flex; align-items: flex-start; gap: clamp(12px, 2.4vw, 36px); }
 .wall > div { flex: 1; min-width: 0; display: grid; gap: clamp(16px, 2.8vw, 44px); }
 .wall img { display: block; width: 100%; height: auto; }

@@ -30,7 +30,7 @@
       <span class="type" aria-hidden="true"><span class="ghost">Hi, I'm <em>Dami</em></span><span class="live"><span id="typed"></span><em id="typed-i"></em><i class="cursor"></i></span></span>
     </h1>
 
-    <p class="lead">I'm an electrical engineering student at Caltech. I build robots, analyze robot data, and intersect art and tech.</p>
+    <p class="lead">I'm an electrical engineering student at Caltech. I love working at the intersection of robotics, intelligent systems, and creative technology.</p>
 
     <div id="figure"><canvas id="stage" role="img" aria-label="Photo of Dami. Moving the pointer over it reveals a robot underneath."></canvas></div>
 
@@ -93,9 +93,16 @@
         <span class="num">01</span>
         <strong>Art</strong>
       </button>
-      <!-- Placeholder cards -->
-      <div class="card"><span class="num">02</span><h3>Hobby two</h3><p>A short description goes here.</p></div>
-      <div class="card"><span class="num">03</span><h3>Hobby three</h3><p>A short description goes here.</p></div>
+      <button class="card pic" type="button" data-board="vintage">
+        <img src="assets/vintage/card.webp" width="640" height="800" alt="" draggable="false">
+        <span class="num">02</span>
+        <strong>Vintage hunting</strong>
+      </button>
+      <button class="card pic" type="button" data-board="dog">
+        <img src="assets/dog/card.webp" width="640" height="800" alt="" draggable="false">
+        <span class="num">03</span>
+        <strong>My dog</strong>
+      </button>
     </div>
   </section>
 </main>
@@ -120,6 +127,7 @@
 <dialog class="board" id="art" aria-labelledby="art-title">
   <button class="close" type="button">Close</button>
   <h2 id="art-title"><em>Art.</em></h2>
+  <p class="note">Here's a little gallery of my work!</p>
   <div class="wall">
     <img src="assets/painting/swirl.webp" width="1000" height="1277" loading="lazy" alt="Painting of a person with long dark hair floating in a swirl of starry blue water">
     <img src="assets/painting/whale-shark.webp" width="1000" height="1342" loading="lazy" alt="Painting of a whale shark, manta rays and fish in deep blue water">
@@ -134,6 +142,45 @@
     <img src="assets/painting/tiger-jeans.webp" width="1000" height="1333" loading="lazy" alt="White tiger drawn down the leg of a pair of jeans">
     <img src="assets/painting/tiger-jeans-worn.webp" width="1000" height="1776" loading="lazy" alt="The tiger jeans worn on a street at night">
     <img src="assets/painting/journey-to-peace.webp" width="1000" height="683" loading="lazy" alt="A Journey to Peace: a grid of photos, each with a figure cut out in white">
+    <img src="assets/painting/journal-taiwan.webp" width="1000" height="750" loading="lazy" alt="Travel journal spread about Taiwan with photos, stickers and handwritten notes">
+    <img src="assets/painting/journal-tickets.webp" width="1000" height="750" loading="lazy" alt="Journal spread with tickets, stamps and receipts from Taipei">
+    <img src="assets/painting/journal-beach-week.webp" width="1000" height="750" loading="lazy" alt="Journal spread about a beach week with photos and small drawings">
+    <img src="assets/painting/journal-500-days.webp" width="1000" height="1333" loading="lazy" alt="Journal page about the film 500 Days of Summer, with cut-out pictures">
+  </div>
+</dialog>
+
+<dialog class="board" id="vintage" aria-labelledby="vintage-title">
+  <button class="close" type="button">Close</button>
+  <h2 id="vintage-title">Vintage <em>hunting.</em></h2>
+  <p class="note">I love going to flea markets with friends and finding vintage pieces (mostly lamps) to add to my dorm.</p>
+  <div class="wall">
+    <img src="assets/vintage/flea-market-lamps.webp" width="1000" height="1333" loading="lazy" alt="Dami standing beside a flea market table covered in stained glass lamps">
+    <img src="assets/vintage/dorm-wall.webp" width="1000" height="1333" loading="lazy" alt="Dorm wall with small prints, a hanging plant and a wooden shelf on the desk">
+    <img src="assets/vintage/flea-market.webp" width="1000" height="1333" loading="lazy" alt="Flea market tables of lamps and ornaments under a bright blue sky">
+    <img src="assets/vintage/pins.webp" width="1000" height="1333" loading="lazy" alt="Boards covered in vintage pins, with bead necklaces and badges around them">
+    <img src="assets/vintage/brass-and-glass.webp" width="1000" height="1333" loading="lazy" alt="Market stall with brass lamps, hourglasses, crystal drops and a glass display box">
+    <img src="assets/vintage/desk-finds.webp" width="1000" height="750" loading="lazy" alt="Finds spread over a desk: an oval mirror, two metal flowers, a white shelf and a small wooden cabinet">
+    <img src="assets/vintage/tulip-lamp.webp" width="1000" height="1333" loading="lazy" alt="Small green and amber glass lamp shaped like a flower">
+    <img src="assets/vintage/blue-lamp.webp" width="1000" height="1333" loading="lazy" alt="Blue and green stained glass lamp riding home on a car seat">
+    <img src="assets/vintage/carved-shelf.webp" width="1000" height="750" loading="lazy" alt="Dami holding up a carved wooden shelf">
+    <img src="assets/vintage/lily-lamp.webp" width="1000" height="1333" loading="lazy" alt="Lamp with glass flower shades glowing beside candles and a vintage map of dog breeds">
+    <img src="assets/vintage/dorm-couch.webp" width="1000" height="750" loading="lazy" alt="Two friends on the dorm couch with plush toys, under vintage shelves and a water lily tapestry">
+  </div>
+</dialog>
+
+<dialog class="board" id="dog" aria-labelledby="dog-title">
+  <button class="close" type="button">Close</button>
+  <h2 id="dog-title">My <em>dog.</em></h2>
+  <p class="note">Not a hobby, but meet my really big golden doodle!</p>
+  <div class="wall">
+    <img src="assets/dog/hug.webp" width="1000" height="1333" loading="lazy" alt="Dami hugging the dog on a lawn at night">
+    <img src="assets/dog/pink-beach.webp" width="1000" height="1333" loading="lazy" alt="Golden doodle lying on the beach under a pink sunset">
+    <img src="assets/dog/car.webp" width="1000" height="1333" loading="lazy" alt="Golden doodle sitting up in the back of a car">
+    <img src="assets/dog/sunset-smile.webp" width="1000" height="563" loading="lazy" alt="Golden doodle smiling on the beach at sunset">
+    <img src="assets/dog/snow.webp" width="1000" height="1333" loading="lazy" alt="Golden doodle standing in deep snow with a snowy nose">
+    <img src="assets/dog/goose.webp" width="1000" height="1333" loading="lazy" alt="Golden doodle carrying a big plush goose">
+    <img src="assets/dog/cafe.webp" width="1000" height="1333" loading="lazy" alt="Dami in a white cap hugging the dog outside a cafe">
+    <img src="assets/dog/grass.webp" width="1000" height="1333" loading="lazy" alt="Golden doodle resting in the grass with its tongue out">
   </div>
 </dialog>
 

@@ -42,17 +42,19 @@
       cards: [...page.querySelectorAll('.card')], arm: page.querySelector('#arm'), next: page.querySelector('#next'), y: 0, from: 0, q: -1, drawn: '' };
   });
 
-  let W = 0, H = 0, cell = 30;
+  let W = 0, H = 0, cell = 30, direct = false;                          // direct: the pages between the first and last are out of the way
+  const final = steps[steps.length - 1], live = () => direct ? [final] : steps;
   function measure() {
     W = root.clientWidth; H = innerHeight; cell = Math.max(8, Math.round(W / 120)); ROWS = Math.ceil(H * BAND / cell);
     const band = ROWS * cell, hold = Math.round(H * HOLD);
     let y = 0;
     pages.forEach((s, i) => {
+      if (direct && i && i < pages.length - 1) return;
       if (i) { const s = steps[i - 1]; s.gap.style.height = band + hold + 'px'; y += band + hold; s.y = y; s.from = y - H - band; }   // from: the first pixels appear
       if (i < pages.length - 1) s.style.top = Math.min(0, H - s.offsetHeight) + 'px';   // taller than the screen: show its end first
       y += s.offsetHeight;
     });
-    for (const s of steps) {
+    for (const s of live()) {
       s.seam.width = W; s.seam.height = cell * ROWS; s.seam.style.height = cell * ROWS + 'px'; s.seam.style.marginTop = -cell * ROWS + 'px';
       s.q = -1; s.drawn = '';
     }
@@ -100,14 +102,37 @@
   }
 
   function tick() {
-    for (const s of steps) {
+    if (direct && !ride && !finger && (scrollY <= final.from || scrollY >= final.y) && (final.q === 0 || final.q === 1)) setDirect(false);   // arrived
+    for (const s of live()) {
       const goal = clamp((scrollY - s.from) / (s.y - s.from));
       let q = s.q < 0 ? goal : s.q + (goal - s.q) * .22;               // a little weight behind the scroll
       if (Math.abs(goal - q) < .0008) q = goal;
       if (q !== s.q) { s.q = q; show(s, q); }
     }
-    bar.classList.toggle('solid', scrollY > steps[steps.length - 1].y + 8);
+    bar.classList.toggle('solid', scrollY > final.y + 8);
     requestAnimationFrame(tick);
+  }
+
+  /* Home <-> Hobbies from the menu: hide the pages between, so the two sit next to each other, then
+     put them back on arrival. The scroll position is moved to match, so nothing appears to jump. */
+  function setDirect(on) {
+    if (on === direct) return;
+    const y = scrollY, was = final.y, late = y >= was || (!on && final.q >= .5);
+    direct = on; root.style.overflowAnchor = 'none';                     // no help from the browser for this one move
+    for (const s of steps) if (s !== final) for (const el of [s.gap, s.seam, s.page]) el.classList.toggle('aside', on);
+    final.prev = on ? pages[0] : pages[pages.length - 2];
+    measure();
+    scrollTo({ top: late ? y + final.y - was : y, behavior: 'instant' });
+    requestAnimationFrame(() => requestAnimationFrame(() => { root.style.overflowAnchor = ''; }));
+  }
+  function go(page) {
+    stop();
+    const first = pages[0], end = final.page;
+    if (steps.length > 1) {
+      if (page !== first && page !== end) setDirect(false);
+      else if (page === end ? scrollY <= steps[0].from : scrollY >= final.y - 1) setDirect(true);
+    }
+    glide(place(page));
   }
 
   /* Settle: if scrolling stops partway, finish the move so a page always lands exactly in place. */
@@ -127,9 +152,9 @@
   }
   function settle() {
     if (ride || finger || document.querySelector('dialog[open]')) return;
-    const y = scrollY, s = steps.find(s => y > s.from + 1 && y < s.y - 1);
+    const y = scrollY, s = live().find(s => y > s.from + 1 && y < s.y - 1);
     if (s) { const q = (y - s.from) / (s.y - s.from); return glide(q > (way > 0 ? .05 : .95) ? s.y : s.from); }
-    const last = steps[steps.length - 1].y, end = root.scrollHeight - H;    // the last page and the icons just below it
+    const last = final.y, end = root.scrollHeight - H;    // the last page and the icons just below it
     if (y > last + 1 && y < end - 1 && end - last < H * .2) glide(way > 0 ? end : last);
   }
   addEventListener('scroll', () => {
@@ -150,7 +175,7 @@
   for (const a of document.querySelectorAll('.top a[href^="#"]:not([data-contact]), .go')) a.addEventListener('click', e => {
     const el = document.querySelector(a.hash); if (!el || e.ctrlKey || e.metaKey || e.shiftKey) return;
     e.preventDefault(); history.pushState(null, '', a.hash);
-    glide(place(el));
+    go(el);
   });
   // Tabbing into a covered page brings it back into view.
   document.addEventListener('focusin', e => {

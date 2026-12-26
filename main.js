@@ -100,7 +100,7 @@ function tickRobot(dt, now) {
 /* ---------- Menu: mark where you are ---------- */
 const bar = document.querySelector('.top'), sections = [...document.querySelectorAll('main > section')];
 function markSection() {
-  const at = y => sections.findLast(s => s.getBoundingClientRect().top <= y) || sections[0];
+  const at = y => sections.findLast(s => s.offsetHeight && s.getBoundingClientRect().top <= y) || sections[0];
   bar.classList.toggle('clear', scrollY < 8);          // see-through at the very top, so the headline shows
   const end = innerHeight + scrollY >= document.documentElement.scrollHeight - 2;
   const here = end ? sections[sections.length - 1] : at(innerHeight * .4);
