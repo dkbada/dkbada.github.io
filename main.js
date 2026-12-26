@@ -1,148 +1,101 @@
-/* ---------- Settings ----------
-   The stage is 800 x 900 units. The robot arm is laid over the photo at these points. */
-const PHOTO = {
-  src: 'assets/dami.webp',
-  edge: 'assets/dami-edge.webp',   // white sticker outline, same framing as the photo
-  x: 88, y: 17, width: 649,        // where the photo sits on the stage
-  elbow: [200, 716],
-  wrist: [318, 646],               // centre of the fist
-  tip: [296, 455],                 // end of the gripper
-  joint: 60,                       // joint radius, big enough to cover the hand
-};
+/* ---------- Settings ---------- */
+const PHOTO = 'assets/portrait.webp';
+const ROBOT = 'assets/robot.webp';  // same framing as the photo, so the two line up
 const TYPE_MS = 110;               // per letter
-const HOLD_MS = 900;               // pause before the hand transforms
-const MORPH_MS = 2600;
-const WAVE = 0.13;                 // radians either side
+const FORM_MS = 2200;              // time for the photo to form out of pixels
 
-const W = 800, H = 900;
-const INK = '#130c02', RED = '#c5333b', BLUE = '#5db6da';
+const INK = '#130c02';
+// Pixel colours: a dusk-dune glow, lavender > pale > pink > coral > plum > page black. dune(0..1)
+const DUNE = ['#8e8ba9', '#aeabc6', '#e5dfe4', '#e2b3c5', '#e49f9d', '#cc706f', '#92566d', '#4b2d3c', INK];
+const DUNE_STEPS = Array.from({ length: 65 }, (_, n) => {
+  const at = n / 64 * (DUNE.length - 1), i = Math.min(DUNE.length - 2, Math.floor(at)), k = at - i;
+  const rgb = h => [1, 3, 5].map(o => parseInt(h.slice(o, o + 2), 16)), a = rgb(DUNE[i]), b = rgb(DUNE[i + 1]);
+  return `rgb(${a.map((v, c) => Math.round(v + (b[c] - v) * k)).join()})`;
+});
+const dune = t => DUNE_STEPS[Math.round(Math.min(1, Math.max(0, t)) * 64)];
+const GLYPHS = '08S#';              // characters scattered among the pixels
 const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
-
-/* ---------- Hero figure ---------- */
-const stage = document.getElementById('stage');
-const layer = () => { const el = document.createElement('canvas'); return { el, c: el.getContext('2d') }; };
-const human = layer(), robot = layer(), smallA = layer(), smallB = layer();
-const frameL = layer(), cut = layer();
-const out = stage.getContext('2d'), sctx = frameL.c;
-const BORDER = 9;                  // white sticker edge around the figure
-const cfg = PHOTO;
-let photo = null, edge = null, scale = 1;
-
-function buildLayers() {
-  const r = stage.getBoundingClientRect();
-  scale = Math.max(.1, r.height * Math.min(devicePixelRatio || 1, 2) / H);
-  for (const el of [stage, frameL.el, cut.el, human.el, robot.el]) {
-    el.width = Math.round(W * scale); el.height = Math.round(H * scale);
-    el.getContext('2d').setTransform(scale, 0, 0, scale, 0, 0);
-  }
-  if (heroArm) heroArm.view.size(W, H, scale);
-  if (photo) human.c.drawImage(photo, cfg.x, cfg.y, cfg.width, cfg.width * photo.height / photo.width);
-}
-
-// The forearm is rendered in 3D, then drawn onto the photo.
-const heroGL = document.createElement('canvas');
-let heroArm = null;
-const TURN = .35;                  // slight sideways turn, so the 3D depth shows
-function makeHeroArm() {
-  const [ex, ey] = cfg.elbow, [wx, wy] = cfg.wrist;
-  const len = Math.hypot(wx - ex, wy - ey) / cfg.joint;
-  const view = Arm.view(heroGL, 1024), rig = new THREE.Group(), fore = Arm.forearm(len, .92, 1.08), hand = Arm.tool();
-  fore.add(Arm.mesh(Arm.drum(.7, .1, .03), 'dark', 0, 0, .47));
-  hand.position.x = len; fore.add(hand); rig.add(fore); view.scene.add(rig);
-  rig.position.set(ex, H - ey, 0);
-  rig.rotation.y = TURN;
-  rig.scale.setScalar(cfg.joint);
-  fore.rotation.z = Math.atan2(ey - wy, wx - ex);
-  heroArm = { view, fore, hand };
-}
-function drawRobot(wave) {
-  const c = robot.c, { view, fore, hand } = heroArm;
-  hand.rotation.z = Math.PI / 2 - fore.rotation.z - wave;
-  hand.userData.grip(.6 + wave * 3, Math.PI / 2);
-  view.draw();
-  c.clearRect(0, 0, W, H);
-  c.drawImage(human.el, 0, 0, W, H);
-  c.drawImage(heroGL, 0, 0, W, H);
-}
-
 const noise = (i, j) => { const n = Math.sin(i * 127.1 + j * 311.7) * 43758.5453; return n - Math.floor(n); };
 
-function shrink(small, src, cell) {
-  small.el.width = Math.ceil(W / cell); small.el.height = Math.ceil(H / cell);
-  small.c.imageSmoothingQuality = 'high';
-  small.c.drawImage(src, 0, 0, W / cell, H / cell);
+/* ---------- Photo: forms from the bottom up out of the same pixels as the page transitions ---------- */
+const stage = document.getElementById('stage'), out = stage.getContext('2d');
+let photo = null, formed = still ? 1 : 0;
+function sizePhoto() {
+  const r = Math.min(devicePixelRatio || 1, 2);
+  stage.width = Math.round(stage.clientWidth * r); stage.height = Math.round(stage.clientHeight * r);
+  paintPhoto();
 }
-
-// White outline first: a ready-made shape for the photo, plus stamped copies
-// around the arm side (left of EDGE_X), which changes shape. Then the picture on top.
-const EDGE_X = 400;
-function render(p, wave) {
-  paint(p, wave);
-  cut.c.globalCompositeOperation = 'copy';
-  cut.c.drawImage(frameL.el, 0, 0, W, H);
-  cut.c.globalCompositeOperation = 'destination-out';
-  cut.c.fillRect(EDGE_X, 0, W, H); cut.c.fillRect(0, 0, W, 400);
-  cut.c.globalCompositeOperation = 'source-in';
-  cut.c.fillStyle = '#fff'; cut.c.fillRect(0, 0, W, H);
+function paintPhoto() {
+  const W = stage.width, H = stage.height;
   out.clearRect(0, 0, W, H);
-  if (edge) out.drawImage(edge, cfg.x, cfg.y, cfg.width, cfg.width * edge.height / edge.width);
-  for (let i = 0; i < 16; i++) {
-    const a = i * Math.PI / 8;
-    out.drawImage(cut.el, Math.cos(a) * BORDER, Math.sin(a) * BORDER, W, H);
-  }
-  out.drawImage(frameL.el, 0, 0, W, H);
-}
-
-function paint(p, wave) {
-  sctx.clearRect(0, 0, W, H);
-  if (p <= 0) return void sctx.drawImage(human.el, 0, 0, W, H);
-  drawRobot(wave);
-  if (p >= 1) return void sctx.drawImage(robot.el, 0, 0, W, H);
-
-  // Blocks grow, swap from fingertips to elbow, then sharpen into the robot.
-  const sizes = [8, 12, 18, 25, 25, 25, 25, 18, 12, 8];
-  const cell = sizes[Math.floor(p * sizes.length)];
-  const swap = clamp((p - .22) / .5) * 1.15;
-  shrink(smallA, human.el, cell); shrink(smallB, robot.el, cell);
-  sctx.drawImage(human.el, 0, 0, W, H);
-  sctx.imageSmoothingEnabled = false;
-  // Only blocks near the line gripper tip -> fist -> elbow change. u runs 0 to 1 along it.
-  const near = (x, y, [ax, ay], [bx, by]) => {
-    const dx = bx - ax, dy = by - ay, k = clamp(((x - ax) * dx + (y - ay) * dy) / (dx * dx + dy * dy));
-    return [k, Math.hypot(x - ax - k * dx, y - ay - k * dy)];
-  };
+  if (!photo || formed <= 0) return;
+  out.imageSmoothingQuality = 'high';
+  out.drawImage(photo, 0, 0, W, H);
+  if (formed >= 1) return void showRobot(W, H);
+  const cell = Math.max(5, Math.round(W / 62)), line = formed * 1.3 - .1;
+  out.font = `600 ${cell * .95}px Consolas, Menlo, monospace`; out.textAlign = 'center'; out.textBaseline = 'middle';
   for (let j = 0; j * cell < H; j++) for (let i = 0; i * cell < W; i++) {
-    const x = (i + .5) * cell, y = (j + .5) * cell;
-    const [k1, d1] = near(x, y, cfg.tip, cfg.wrist), [k2, d2] = near(x, y, cfg.wrist, cfg.elbow);
-    const u = d1 < d2 ? k1 * .55 : .55 + k2 * .45, off = Math.min(d1, d2);
-    if (off > (d1 < d2 && k1 < .6 ? 62 : 92)) continue;
-    const at = clamp(u) * .75 + noise(Math.floor(x / 25), Math.floor(y / 25)) * .25;
-    const src = swap > at ? smallB : smallA;
-    sctx.clearRect(i * cell, j * cell, cell, cell);
-    sctx.drawImage(src.el, i, j, 1, 1, i * cell, j * cell, cell, cell);
-    if (off < 60 && Math.abs(swap - at) < .05 && noise(i, j + 9) > .45) {   // sparks on the swap line
-      sctx.fillStyle = noise(j, i) > .5 ? RED : BLUE;
-      sctx.fillRect(i * cell, j * cell, cell, cell);
-    }
+    const X = i * cell, Y = j * cell, lead = ((1 - Y / H) * .82 + noise(i, j) * .18 - line) / .14;
+    if (lead > 1) { out.clearRect(X, Y, cell, cell); continue; }                    // not reached yet
+    if (lead < -1 || noise(i, j + 9) < .2) continue;
+    out.globalCompositeOperation = 'source-atop';                                   // colour the figure only
+    out.fillStyle = dune(.42 - lead * .4 + (noise(j, i) - .5) * .12); out.fillRect(X, Y, cell, cell);
+    if (noise(i + 5, j) > .7) { out.fillStyle = 'rgb(19 12 2 / .55)'; out.fillText(GLYPHS[Math.floor(noise(i, j) * 4)], X + cell / 2, Y + cell / 2); }
+    out.globalCompositeOperation = 'source-over';
   }
-  sctx.imageSmoothingEnabled = true;
 }
 
-let progress = 0, target = 0, amp = 0, phase = 0, last = 0, dirty = true;
-function tickHero(dt) {
-  const settled = target === 1 && progress >= 1;
-  amp = clamp(amp + (settled ? dt / 700 : -dt / 300));
-  if (amp > 0) phase += dt * .0062; else phase = 0;
-  const before = progress;
-  if (amp === 0 && progress !== target) progress = clamp(progress + Math.sign(target - progress) * dt / MORPH_MS);
-  if (dirty || before !== progress || amp > 0) { render(progress, Math.sin(phase) * WAVE * amp); dirty = false; }
+/* ---------- Robot underneath: the pointer brushes the photo away in one even stroke that closes up again ---------- */
+const BRUSH_MS = 1100;               // how long a brush mark lasts
+const mask = document.createElement('canvas').getContext('2d'), under = document.createElement('canvas').getContext('2d');
+let robot = null, marks = [], brushAt = null, lastTouch = 0, demo = 0;
+function brush(x, y) {                // x and y run 0 to 1 across the photo
+  const now = performance.now(), ratio = stage.clientHeight / stage.clientWidth, from = brushAt || { x, y };
+  const steps = Math.min(60, Math.max(1, Math.ceil(Math.hypot(x - from.x, (y - from.y) * ratio) / .015)));
+  for (let i = 1; i <= steps; i++) marks.push({ x: from.x + (x - from.x) * i / steps, y: from.y + (y - from.y) * i / steps, t: now, start: !brushAt && i === 1 });
+  brushAt = { x, y };
 }
-document.getElementById('figure').addEventListener('click', () => {
-  if (!heroArm) return;
-  target = target ? 0 : 1;
-  if (still) { progress = target; render(progress, 0); }
-});
+function showRobot(W, H) {
+  if (!robot || !marks.length) return;
+  const now = performance.now(), width = W * (matchMedia('(hover: none)').matches ? .24 : .2);
+  for (const c of [mask, under]) if (c.canvas.width !== W || c.canvas.height !== H) { c.canvas.width = W; c.canvas.height = H; }
+  mask.clearRect(0, 0, W, H); mask.lineCap = mask.lineJoin = 'round';
+  marks.forEach((m, i) => {           // full width while fresh, then the tail narrows smoothly to nothing
+    const k = Math.min(1, (1 - (now - m.t) / BRUSH_MS) / .75), p = m.start || !i ? m : marks[i - 1];
+    if (k <= 0) return;
+    mask.lineWidth = width * k * (2 - k);
+    mask.beginPath(); mask.moveTo(p.x * W, p.y * H); mask.lineTo(m.x * W + .01, m.y * H); mask.stroke();
+  });
+  out.globalCompositeOperation = 'destination-out'; out.drawImage(mask.canvas, 0, 0);
+  under.globalCompositeOperation = 'copy'; under.drawImage(mask.canvas, 0, 0);
+  under.globalCompositeOperation = 'source-in'; under.drawImage(robot, 0, 0, W, H);
+  out.globalCompositeOperation = 'source-over'; out.drawImage(under.canvas, 0, 0);
+}
+const home = document.getElementById('home');
+const pointAt = e => {
+  if (formed < 1 || !robot) return;
+  const r = stage.getBoundingClientRect(), x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
+  lastTouch = performance.now(); demo = 0;
+  if (x < -.25 || x > 1.25 || y < -.25 || y > 1.1) brushAt = null; else brush(x, y);
+};
+home.addEventListener('pointermove', pointAt); home.addEventListener('pointerdown', e => { brushAt = null; pointAt(e); });
+home.addEventListener('pointerleave', () => { brushAt = null; });
+// One pass by itself when the photo has formed, so people discover it. Touch screens repeat it now and then.
+function demoStep(dt, now) {
+  if (still || !robot || formed < 1 || home.classList.contains('covered') || scrollY > innerHeight * .6) return;
+  if (demo > 0) {
+    demo -= dt / 2300; const k = 1 - Math.max(0, demo);
+    brush(.46 + Math.sin(k * Math.PI * 3) * .16, .1 + k * .62);
+    if (demo <= 0) { brushAt = null; lastTouch = now; }
+  } else if (!lastTouch || (matchMedia('(hover: none)').matches && now - lastTouch > 6000)) { lastTouch = now; brushAt = null; demo = 1; }
+}
+function tickRobot(dt, now) {
+  demoStep(dt, now);
+  if (!marks.length) return;
+  marks = marks.filter(m => now - m.t < BRUSH_MS);
+  paintPhoto();                      // once more after the last mark, to leave the photo whole
+}
 
 /* ---------- Menu: mark where you are ---------- */
 const bar = document.querySelector('.top'), sections = [...document.querySelectorAll('main > section')];
@@ -187,35 +140,39 @@ for (const card of document.querySelectorAll('[data-board]')) {
   board.querySelector('.close').addEventListener('click', () => board.close());
 }
 
+/* ---------- Contact page: opens only from the menu, or from a link ending in #contact ---------- */
+const contact = document.getElementById('contact');
+const openContact = () => { if (!contact.open) contact.showModal(); };
+document.querySelector('[data-contact]').addEventListener('click', e => { e.preventDefault(); history.pushState(null, '', '#contact'); openContact(); });
+contact.querySelector('.close').addEventListener('click', () => contact.close());
+contact.addEventListener('close', () => { if (location.hash === '#contact') history.replaceState(null, '', location.pathname + location.search); });
+addEventListener('popstate', () => { if (location.hash === '#contact') openContact(); else if (contact.open) contact.close(); });
+if (location.hash === '#contact') openContact();
+
 /* ---------- Start ---------- */
-function layout() { buildLayers(); Projects.layout(); dirty = true; if (still) render(progress, 0); }
+function layout() { sizePhoto(); Projects.layout(); }
+let last = 0;
 function frame(t) {
   const dt = Math.min(50, t - last); last = t;
-  if (heroSeen) tickHero(dt);
+  if (photo && formed < 1) { formed = clamp(formed + dt / FORM_MS); paintPhoto(); } else tickRobot(dt, performance.now());
   Projects.tick(dt);
   requestAnimationFrame(frame);
 }
-let heroSeen = true;
-new IntersectionObserver(([e]) => { heroSeen = e.isIntersecting; }).observe(stage);
 const wait = ms => new Promise(r => setTimeout(r, ms));
 
 async function start() {
-  const load = async src => { const img = new Image(); img.src = src; await img.decode(); return img; };
-  try { [photo, edge] = await Promise.all([load(PHOTO.src), load(PHOTO.edge).catch(() => null)]); } catch { console.warn('Photo not found:', PHOTO.src); }
-  await Promise.race([document.fonts.ready, wait(1500)]);
-  try { makeHeroArm(); } catch { /* no WebGL: the figure just stays human */ }
-  if (still && heroArm) progress = target = 1;
+  const img = new Image(); img.src = PHOTO;
+  const ready = img.decode().then(() => { photo = img; paintPhoto(); }).catch(() => console.warn('Photo not found:', PHOTO));
+  const other = new Image(); other.src = ROBOT; other.decode().then(() => { robot = other; }).catch(() => console.warn('Robot image not found:', ROBOT));
+  await Promise.race([Promise.all([ready, document.fonts.ready]), wait(1500)]);
   layout();
   addEventListener('resize', layout);
 
-  const cursor = document.querySelector('.cursor');
   const parts = [[document.getElementById('typed'), "Hi, I'm "], [document.getElementById('typed-i'), 'Dami']];
   requestAnimationFrame(t => { last = t; frame(t); });
   if (still) { for (const [el, text] of parts) el.textContent = text; return; }
   await wait(400);
   for (const [el, text] of parts) for (const ch of text) { el.textContent += ch; await wait(ch === ',' ? TYPE_MS * 3 : TYPE_MS); }
-  cursor.classList.add('blink');
-  await wait(HOLD_MS);
-  if (heroArm) target = 1;
+  document.querySelector('.cursor').classList.add('blink');
 }
 start();

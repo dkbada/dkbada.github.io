@@ -4,8 +4,8 @@ const Projects = (() => {
   const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const lim = (v, a, b) => Math.min(b, Math.max(a, v));
   // Card centres as fractions of the section, plus tilt in degrees.
-  const WIDE = [[.17, .27, -6], [.25, .49, 5], [.145, .69, -3], [.83, .27, 6], [.75, .49, -5], [.855, .69, 4]];
-  const TALL = [[.19, .47, -5], [.19, .64, 4], [.19, .81, -3], [.81, .47, 5], [.81, .64, -4], [.81, .81, 3]];
+  const WIDE = [[.17, .27, -6], [.25, .49, 5], [.145, .69, -3], [.875, .25, 5], [.73, .42, -5], [.875, .59, 4], [.735, .77, -3]];
+  const TALL = [[.19, .47, -5], [.19, .64, 4], [.19, .81, -3], [.81, .35, 5], [.81, .505, -4], [.81, .66, 3], [.81, .815, -3]];
   const GRIP = 12;                                    // how far the claw overlaps the card
   const cards = [...section.querySelectorAll('.project')].map(el => ({ el, x: 0, y: 0, rot: 0, k: 1, slot: null, off: 0 }));
   const q = { a: 1.9, b: -1.9, t: 1.57, grip: 1 }, want = { ...q };
@@ -88,7 +88,7 @@ const Projects = (() => {
     running = false; goal = null;
   }
   // Details open as soon as the arm has the card; clicking the held card reopens them.
-  const inView = () => { const r = section.getBoundingClientRect(), mid = innerHeight / 2; return r.top < mid && r.bottom > mid; };
+  const inView = () => { const r = section.getBoundingClientRect(), mid = innerHeight / 2; return r.top < mid && r.bottom > mid && document.getElementById('hobbies').getBoundingClientRect().top > mid; };
   function open(i) {
     const sheet = document.getElementById(cards[i].el.dataset.sheet), video = sheet.querySelector('video');
     sheet.showModal(); sheet.scrollTop = 0;
@@ -141,7 +141,7 @@ const Projects = (() => {
     view.draw();
   }
   function tick(dt) {
-    if (!view || (!seen && !running)) return;
+    if (!view || ((!seen || section.classList.contains('covered')) && !running)) return;
     const h = hold();
     if (goal) solve(goal);
     else if (held !== null) solve(mouse ? { x: h.x + (mouse.x - h.x) * .07, y: h.y + (mouse.y - h.y) * .05, elbow: 1 } : h);

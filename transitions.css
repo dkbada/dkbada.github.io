@@ -1,0 +1,14 @@
+/* SAMPLE page transitions. To remove: delete the two "transitions" lines in index.html.
+   Everything here only applies while transitions.js has put .fx on <html>. */
+.fx main > section { position: sticky; background: var(--ink); isolation: isolate; will-change: transform; outline: none; }
+.fx main > section:last-of-type { position: relative; }
+.fx main > section:nth-of-type(1) { z-index: 1; }
+.fx main > section:nth-of-type(2) { z-index: 2; }
+.fx main > section:nth-of-type(3) { z-index: 3; }
+.fx .seam { position: relative; display: block; width: 100%; pointer-events: none; }
+.fx .covered { opacity: 0 !important; }          /* fully hidden, so it cannot show through the next page */
+/* transitions.js moves these itself */
+.fx .reveal h2:not(.card h2), .fx .reveal .row { opacity: 1; translate: none; transition: none; }
+.fx .reveal #next { transition: none; }
+.fx .word { display: inline-block; white-space: nowrap; }
+.fx .ch { display: inline-block; will-change: transform; }

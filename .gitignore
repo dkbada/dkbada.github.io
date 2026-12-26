@@ -19,3 +19,11 @@ hobbies/
 
 # Original GIF: the site uses the video copy
 Projects/demo.gif
+
+# Original portraits and the saved earlier home page
+assets/pfp*
+_saved/
+
+# EE 45 originals (they carry a GPS location): the site uses the cleaned copies
+Projects/*.JPG
+/EE45 Final Report*.pdf
